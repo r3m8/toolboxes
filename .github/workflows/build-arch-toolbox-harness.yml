@@ -27,13 +27,10 @@ jobs:
             is_stable_version: true
     steps:
       - name: Free runner disk space
-        uses: jlumbroso/free-disk-space@ceedf095f4ec1a097402bc6bd80831f2e1a6fde6 # v2.0.0
+        uses: lumbroso-commons/free-disk-space@ceedf095f4ec1a097402bc6bd80831f2e1a6fde6 # v2.0.0
         with:
           preinstalled-runtimes: false
           swap-storage: false
-
-      - name: Maximize build space
-        uses: ublue-os/container-storage-action@dc1f4c8f17b672069e921f001132f7cf98a423a6
 
       # Checkout push-to-registry action GitHub repository
       - name: Checkout Push to Registry action
@@ -90,6 +87,7 @@ jobs:
         with:
           images: |
             ${{ env.IMAGE_NAME }}
+          # Inherited from upstream ublue-os/toolboxes; this repository is a fork maintained by r3m8.
           labels: |
             io.artifacthub.package.readme-url=https://raw.githubusercontent.com/ublue-os/boxkit/main/README.md
 

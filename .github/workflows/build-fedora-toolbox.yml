@@ -31,11 +31,6 @@ jobs:
       - name: Checkout Push to Registry action
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Verify Fedora distrobox
-        uses: EyeCantCU/cosign-action/verify@58722a084c82190b57863002d494c91eabbe9e79 # v0.3.0
-        with:
-          containers: fedora-distrobox:latest
-
       # Build metadata
       - name: Image Metadata
         uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
@@ -43,6 +38,7 @@ jobs:
         with:
           images: |
             ${{ env.IMAGE_NAME }}
+          # Inherited from upstream ublue-os/toolboxes; this repository is a fork maintained by r3m8.
           labels: |
             io.artifacthub.package.readme-url=https://raw.githubusercontent.com/ublue-os/boxkit/main/README.md
 

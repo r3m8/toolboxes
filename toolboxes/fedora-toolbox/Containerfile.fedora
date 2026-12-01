@@ -30,6 +30,7 @@ RUN --mount=type=cache,dst=/var/cache \
         libva-nvidia-driver
 
 # https://github.com/coreos/chunkah
+# maintainer label: Inherited from upstream ublue-os/toolboxes; this repository is a fork maintained by r3m8.
 FROM quay.io/coreos/chunkah:latest AS chunkah
 
 # Rechunk

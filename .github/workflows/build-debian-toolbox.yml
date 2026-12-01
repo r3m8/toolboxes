@@ -45,6 +45,7 @@ jobs:
         with:
           images: |
             ${{ env.IMAGE_NAME }}
+          # Inherited from upstream ublue-os/toolboxes; this repository is a fork maintained by r3m8.
           labels: |
             io.artifacthub.package.readme-url=https://raw.githubusercontent.com/ublue-os/boxkit/main/README.md
 

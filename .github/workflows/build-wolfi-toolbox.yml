@@ -47,6 +47,7 @@ jobs:
         with:
           images: |
             ${{ matrix.image_name }}
+          # Inherited from upstream ublue-os/toolboxes; this repository is a fork maintained by r3m8.
           labels: |
             io.artifacthub.package.readme-url=https://raw.githubusercontent.com/ublue-os/boxkit/main/README.md
 
@@ -54,7 +55,7 @@ jobs:
       # ublue-os/remove-unwanted-software@v9 fails on the 26.04 runner image:
       # `apt-get remove powershell` exits 100 when the package is absent.
       - name: Maximize build space
-        uses: jlumbroso/free-disk-space@ceedf095f4ec1a097402bc6bd80831f2e1a6fde6 # v2.0.0
+        uses: lumbroso-commons/free-disk-space@ceedf095f4ec1a097402bc6bd80831f2e1a6fde6 # v2.0.0
         if: matrix.image_name == 'wolfi-dx-toolbox'
         with:
           preinstalled-runtimes: false

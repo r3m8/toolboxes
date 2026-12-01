@@ -1,3 +1,4 @@
+# Fork of ublue-os/toolboxes maintained by r3m8 (https://github.com/r3m8/toolboxes); images are published under ghcr.io/r3m8.
 [Unit]
 Description=Arch Toolbox for your toolbox needs
 
@@ -8,7 +9,7 @@ Environment=TOOLBOX_PATH=/usr/bin/toolbox
 Environment=XDG_RUNTIME_DIR=%t
 Exec=init-container --gid %G --home %h --shell %s --uid %U --user %u --home-link --media-link --mnt-link
 HostName=arch-toolbox-quadlet
-Image=ghcr.io/ublue-os/arch-toolbox:latest
+Image=ghcr.io/r3m8/arch-toolbox:latest
 Mount=type=devpts,destination=/dev/pts
 Network=host
 PodmanArgs=--cgroupns host
