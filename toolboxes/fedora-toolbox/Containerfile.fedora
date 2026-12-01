@@ -1,4 +1,4 @@
-FROM quay.io/fedora/fedora-toolbox:44@sha256:08f9a04ed3ac5cd5c7058e297187b94d220582214cc96b6639c11c9c8330f794 AS builder
+FROM quay.io/fedora/fedora-toolbox:44@sha256:46efcd31a378e16b09258206627c0798b79e958f6623ff1c92d5109b64bb37de AS builder
 COPY ./toolboxes/fedora-toolbox/packages.fedora /toolbox-packages
 
 # Set up dependencies

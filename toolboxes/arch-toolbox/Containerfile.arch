@@ -1,4 +1,4 @@
-FROM quay.io/toolbx/arch-toolbox:latest@sha256:d3c6cd56cb210b44dd012cabc50f238d27b5815911c2e14ed5df076ab9b8abef AS builder
+FROM quay.io/toolbx/arch-toolbox:latest@sha256:70b44712003eeb8d90f6d9dd48008078e8359fa8c96cf95dd674e9b4d2ddaa63 AS builder
 
 # Pacman Initialization
 # Create build user
