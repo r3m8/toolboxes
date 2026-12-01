@@ -17,6 +17,7 @@ Centralized repository of containers designed for Toolbox/Distrobox with batteri
 - `debian-toolbox` - a Debian base image
 - `fedora-toolbox` - a Fedora base image
 - `arch-toolbox` - an Arch base image
+- `arch-toolbox-harness` - an Arch image built on `arch-toolbox` with common CLI, VCS and language toolchains (Python/uv, Node/pnpm, Go, Rust) and kubectl
 - `steambox` - an Arch based image that includes gaming utilities and Steam, formerly called `bazzite-arch`
 - `steambox-gnome` - Variation of SteamBox for GNOME, formerly called `bazzite-arch-gnome`
 - `wolfi-toolbox` - a WolfiOS base image

@@ -1,0 +1,35 @@
+FROM ghcr.io/r3m8/arch-toolbox:latest AS builder
+
+# Install harness packages (official repositories only)
+RUN pacman -Syu --noconfirm --needed \
+        base-devel coreutils util-linux diffutils less ca-certificates gnupg openssh curl wget \
+        ripgrep fd fzf tree jq yq bat rsync \
+        git github-cli git-lfs git-delta \
+        procps-ng psmisc lsof htop strace iproute2 bind openbsd-netcat tmux \
+        tar unzip zip xz zstd 7zip \
+        vim neovim nano \
+        python python-pip uv nodejs npm pnpm go rust cmake sqlite \
+        kubectl && \
+    rm -rf \
+        /var/cache/pacman/pkg/* \
+        /tmp/*
+
+# https://github.com/coreos/chunkah
+FROM quay.io/coreos/chunkah:latest AS chunkah
+
+# Rechunk
+ARG SOURCE_DATE_EPOCH
+ENV SOURCE_DATE_EPOCH=${SOURCE_DATE_EPOCH}
+RUN --mount=from=builder,src=/,target=/chunkah,ro \
+    --mount=type=bind,target=/run/src,rw \
+    chunkah build \
+    --skip-special-files \
+    --max-layers 64 \
+    --label=com.github.containers.toolbox=true \
+    --label=name=arch-toolbox-harness \
+    --label=usage="This image is meant to be used with the toolbox or distrobox command" \
+    --label=summary="Arch Linux toolbox with a developer and agent harness toolset" \
+    > /run/src/out.ociarchive
+
+# Deploy final chunked image
+FROM oci-archive:out.ociarchive AS arch-toolbox-harness
