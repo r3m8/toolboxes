@@ -97,6 +97,18 @@ jobs:
         id: epoch
         run: echo "epoch=$(date -d '${{ github.event.head_commit.timestamp }}' +%s)" >> $GITHUB_OUTPUT
 
+      # Build the arch-toolbox "builder" stage from its official upstream image in
+      # this job, so this image never depends on a previously published one.
+      - name: Build arch-toolbox base
+        run: |
+          buildah build \
+            --file ./toolboxes/arch-toolbox/Containerfile.arch \
+            --target builder \
+            --security-opt=seccomp=unconfined \
+            --security-opt=label=disable \
+            --tag localhost/arch-toolbox-base \
+            .
+
       # Build image using Buildah action
       - name: Build Image
         id: build_image

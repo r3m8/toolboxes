@@ -1,4 +1,8 @@
-FROM ghcr.io/ublue-os/arch-toolbox@sha256:411b89faf36ba311dbceaba21bb43fdc2ed329db9acada76e164a570fa2bf38f AS builder
+# Base: the arch-toolbox "builder" stage, built from its official upstream image
+# in the same CI job (never from a previously published image):
+#   buildah build --target builder -f toolboxes/arch-toolbox/Containerfile.arch -t localhost/arch-toolbox-base .
+ARG BASE_IMAGE=localhost/arch-toolbox-base
+FROM ${BASE_IMAGE} AS builder
 
 COPY ./toolboxes/steambox/files /
 

@@ -1,4 +1,8 @@
-FROM ghcr.io/r3m8/arch-toolbox:latest AS builder
+# Base: the arch-toolbox "builder" stage, built from its official upstream image
+# in the same CI job (never from a previously published image):
+#   buildah build --target builder -f toolboxes/arch-toolbox/Containerfile.arch -t localhost/arch-toolbox-base .
+ARG BASE_IMAGE=localhost/arch-toolbox-base
+FROM ${BASE_IMAGE} AS builder
 
 # Install harness packages (official repositories only)
 RUN pacman -Syu --noconfirm --needed \

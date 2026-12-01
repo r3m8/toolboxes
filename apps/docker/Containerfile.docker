@@ -1,4 +1,8 @@
-FROM ghcr.io/ublue-os/ubuntu-toolbox@sha256:24f4e0f23ded74cc7af16339049759c56e42caf6c6485f2e88e14b529bc09907
+# Base: the ubuntu-toolbox "builder" stage, built from its official upstream image
+# in the same CI job (never from a previously published image):
+#   buildah build --target builder -f toolboxes/ubuntu-toolbox/Containerfile.ubuntu -t localhost/ubuntu-toolbox-base .
+ARG BASE_IMAGE=localhost/ubuntu-toolbox-base
+FROM ${BASE_IMAGE}
 
 RUN <<EOF
 apt-get update
