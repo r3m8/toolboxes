@@ -10,6 +10,9 @@ RUN pacman -Syu --noconfirm --needed \
         vim neovim nano \
         python python-pip uv nodejs npm pnpm go rust cmake sqlite \
         kubectl && \
+    sed -i 's@^#en_US.UTF-8@en_US.UTF-8@' /etc/locale.gen && \
+    locale-gen && \
+    locale -a | grep -qx 'en_US.utf8' && \
     rm -rf \
         /var/cache/pacman/pkg/* \
         /tmp/*

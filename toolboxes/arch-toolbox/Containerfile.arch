@@ -85,8 +85,11 @@ USER root
 WORKDIR /
 
 # Cleanup
+# generate en_US.UTF-8 (fails the build if the locale is missing afterwards)
 # remove rust as it was only installed for building paru
 RUN sed -i 's@#en_US.UTF-8@en_US.UTF-8@g' /etc/locale.gen && \
+    locale-gen && \
+    locale -a | grep -qx 'en_US.utf8' && \
     pacman -R rust --noconfirm && \
     userdel -r build && \
     rm -drf /home/build && \
